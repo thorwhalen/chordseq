@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="../../_static/documentation_options.js?v=e3a6060d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.0.1" />
+  <meta name="docsearch:version" content="0.0.2" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -741,7 +741,13 @@ window.runMermaid = runMermaid;</script>
 <span class="n">DEFAULT_SIZES</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">_RELATIVE_TO</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"key"</span><span class="p">,</span> <span class="s2">"first"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 <span class="n">_ROOT_NAMES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"C#"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"Eb"</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">,</span> <span class="s2">"F#"</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">,</span> <span class="s2">"Ab"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"Bb"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">)</span>
-<span class="n">_TRIAD_SUFFIX</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"major"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"minor"</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span> <span class="s2">"diminished"</span><span class="p">:</span> <span class="s2">"dim"</span><span class="p">,</span> <span class="s2">"augmented"</span><span class="p">:</span> <span class="s2">"aug"</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">:</span> <span class="s2">"sus"</span><span class="p">}</span>
+<span class="n">_TRIAD_SUFFIX</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"major"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"minor"</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span>
+    <span class="s2">"diminished"</span><span class="p">:</span> <span class="s2">"dim"</span><span class="p">,</span>
+    <span class="s2">"augmented"</span><span class="p">:</span> <span class="s2">"aug"</span><span class="p">,</span>
+    <span class="s2">"open"</span><span class="p">:</span> <span class="s2">"sus"</span><span class="p">,</span>
+<span class="p">}</span>
 <span class="n">_SEVENTH_SUFFIX</span> <span class="o">=</span> <span class="p">{</span><span class="s2">""</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"7"</span><span class="p">:</span> <span class="s2">"7"</span><span class="p">,</span> <span class="s2">"maj7"</span><span class="p">:</span> <span class="s2">"maj7"</span><span class="p">,</span> <span class="s2">"dim7"</span><span class="p">:</span> <span class="s2">"7"</span><span class="p">}</span>
 
 
@@ -765,6 +771,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">key</span><span class="p">:</span> <span class="n">Key</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">per_sequence</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">dialect</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Dialect</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">,</span>
+    <span class="n">minor_reference</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"parallel"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Counter</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Counter</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Counts of n-grams (tuples of chord names) pooled over ``sequences``.</span>
 
@@ -773,12 +780,14 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    """</span>
     <span class="n">check_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">relative_to</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_RELATIVE_TO</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"relative_to must be one of </span><span class="si">{</span><span class="n">_RELATIVE_TO</span><span class="si">}</span><span class="s2">, not </span><span class="si">{</span><span class="n">relative_to</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"relative_to must be one of </span><span class="si">{</span><span class="n">_RELATIVE_TO</span><span class="si">}</span><span class="s2">, not </span><span class="si">{</span><span class="n">relative_to</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="p">)</span>
     <span class="n">sizes</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span><span class="p">,)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">sizes</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n-gram sizes must be positive, not </span><span class="si">{</span><span class="n">sizes</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">results</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">_count</span><span class="p">(</span><span class="n">seq</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">collapse</span><span class="p">,</span> <span class="n">relative_to</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">dialect</span><span class="p">)</span>
+        <span class="n">_count</span><span class="p">(</span><span class="n">seq</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">collapse</span><span class="p">,</span> <span class="n">relative_to</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">dialect</span><span class="p">,</span> <span class="n">minor_reference</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">seq</span> <span class="ow">in</span> <span class="n">sequences</span>
     <span class="p">]</span>
     <span class="k">if</span> <span class="n">per_sequence</span><span class="p">:</span>
@@ -790,7 +799,7 @@ window.runMermaid = runMermaid;</script>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_count</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">collapse</span><span class="p">,</span> <span class="n">relative_to</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">dialect</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Counter</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_count</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">collapse</span><span class="p">,</span> <span class="n">relative_to</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">dialect</span><span class="p">,</span> <span class="n">minor_reference</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Counter</span><span class="p">:</span>
     <span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sequence</span><span class="p">)</span>
     <span class="n">runs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">encode</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">collapse</span><span class="o">=</span><span class="n">collapse</span><span class="p">,</span> <span class="n">dialect</span><span class="o">=</span><span class="n">dialect</span><span class="p">)</span>
     <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">token_parts</span><span class="p">(</span><span class="n">char</span><span class="p">)</span> <span class="k">for</span> <span class="n">char</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">]</span>
@@ -802,16 +811,17 @@ window.runMermaid = runMermaid;</script>
             <span class="n">window</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">size</span><span class="p">]</span>
             <span class="k">if</span> <span class="kc">None</span> <span class="ow">in</span> <span class="n">window</span><span class="p">:</span>
                 <span class="k">continue</span>
-            <span class="n">counter</span><span class="p">[</span><span class="n">_name_window</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">relative_to</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">level</span><span class="p">)]</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">counter</span><span class="p">[</span><span class="n">_name_window</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">relative_to</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">minor_reference</span><span class="p">)]</span> <span class="o">+=</span> <span class="mi">1</span>
     <span class="k">return</span> <span class="n">counter</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_name_window</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">relative_to</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_name_window</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">relative_to</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">minor_reference</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
     <span class="k">if</span> <span class="n">relative_to</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_chord_name</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">window</span><span class="p">)</span>
     <span class="n">tonic</span> <span class="o">=</span> <span class="n">window</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">relative_to</span> <span class="o">==</span> <span class="s2">"first"</span> <span class="k">else</span> <span class="n">key</span><span class="o">.</span><span class="n">tonic</span>
+    <span class="n">minor</span> <span class="o">=</span> <span class="n">relative_to</span> <span class="o">==</span> <span class="s2">"key"</span> <span class="ow">and</span> <span class="n">key</span><span class="o">.</span><span class="n">minor</span>
     <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
-        <span class="n">roman_from_parts</span><span class="p">(((</span><span class="n">root</span> <span class="o">-</span> <span class="n">tonic</span><span class="p">)</span> <span class="o">%</span> <span class="mi">12</span><span class="p">,</span> <span class="n">triad</span><span class="p">,</span> <span class="n">seventh</span><span class="p">),</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">)</span>
+        <span class="n">roman_from_parts</span><span class="p">(((</span><span class="n">root</span> <span class="o">-</span> <span class="n">tonic</span><span class="p">)</span> <span class="o">%</span> <span class="mi">12</span><span class="p">,</span> <span class="n">triad</span><span class="p">,</span> <span class="n">seventh</span><span class="p">),</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">minor</span><span class="o">=</span><span class="n">minor</span><span class="p">,</span> <span class="n">minor_reference</span><span class="o">=</span><span class="n">minor_reference</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">triad</span><span class="p">,</span> <span class="n">seventh</span> <span class="ow">in</span> <span class="n">window</span>
     <span class="p">)</span>
 </pre></div>

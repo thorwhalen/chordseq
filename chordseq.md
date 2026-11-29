@@ -1,4 +1,4 @@
-> built 2026-11-23 15:55 UTC from 6ce3555 (main) · chordseq 0.0.1. Details: build_info.json
+> built 2026-11-29 17:53 UTC from b63a0ae (main) · chordseq 0.0.2. Details: build_info.json
 
 # index.html.md
 
@@ -29,7 +29,8 @@ It reads the first Chordonomicon progressions over the public datasets-server AP
 
 ```python
 from chordseq import find, ngrams
-progressions = [row.split() for row in chordonomicon_rows]       # "<verse_1> C G Amin F ..."
+
+progressions = [row.split() for row in chordonomicon_rows]  # "<verse_1> C G Amin F ..."
 hits = [m for p in progressions for m in find("Amin F C G", p, dialect="chordonomicon")]
 ngrams(progressions, n=4, dialect="chordonomicon").most_common(5)
 ```
@@ -60,10 +61,12 @@ A sequence is an iterable of chord symbols, each optionally `(symbol, payload)` 
 ## N-grams and Roman numerals
 
 ```python
-ngrams(sequences, n=(2, 3, 4))                      # pooled Counter of tuples, in the key of each sequence
-ngrams(sequences, relative_to="first")              # keyless: numerals from each n-gram's first chord
+ngrams(sequences, n=(2, 3, 4))  # pooled Counter of tuples, in the key of each sequence
+ngrams(
+    sequences, relative_to="first"
+)  # keyless: numerals from each n-gram's first chord
 ngrams(sequences, relative_to=None, per_sequence=True)
-to_roman_sequence(["G", "D", "Em", "C"])            # ['I', 'V', 'vi', 'IV']
+to_roman_sequence(["G", "D", "Em", "C"])  # ['I', 'V', 'vi', 'IV']
 ```
 
 Roman numerals use one chromatic scheme from the tonic, major or minor key alike (`bIII`, `bVI`, `bVII` in a minor key), so `to_roman` and the query read each other.
@@ -107,9 +110,9 @@ chordseq: search chord progressions in any key, count n-grams, name chords by ke
 |----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
 | [`ngrams`](_autosummary/chordseq.html.md#chordseq.ngrams)(sequences[, n, level, collapse, ...])      | Counts of n-grams (tuples of chord names) pooled over `sequences`.                                  |
 | [`parse_query`](_autosummary/chordseq.html.md#chordseq.parse_query)(text)                                 | Read a query (see the module docstring for the notation); `QueryError` if it is not one.            |
-| [`parse_roman`](_autosummary/chordseq.html.md#chordseq.parse_roman)(token)                                | `(degree, triad index, seventh index)` of a Roman numeral; None if it is not one.                   |
+| [`parse_roman`](_autosummary/chordseq.html.md#chordseq.parse_roman)(token, \*[, minor, minor_reference])  | `(degree, triad index, seventh index)` of a Roman numeral; None if it is not one.                   |
 | [`search`](_autosummary/chordseq.html.md#chordseq.search)(query, sequences, \*[, level, ...])        | Matches of `query` in each sequence, lazily, in sequence then start order.                          |
-| [`to_roman`](_autosummary/chordseq.html.md#chordseq.to_roman)(symbol, key, \*[, level, dialect])       | The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.                            |
+| [`to_roman`](_autosummary/chordseq.html.md#chordseq.to_roman)(symbol, key, \*[, level, dialect, ...])  | The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.                            |
 | [`to_roman_sequence`](_autosummary/chordseq.html.md#chordseq.to_roman_sequence)(symbols, \*[, key, level, ...]) | Roman numerals of a chord sequence in `key` (estimated from the sequence when None).                |
 
 ### Classes
@@ -151,7 +154,7 @@ A query that cannot be read; the message says which item and why.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Match`](_autosummary/chordseq.html.md#chordseq.Match)]
 
-### chordseq.ngrams(sequences, n=(2, 3, 4), , level='triads', collapse=True, relative_to='key', key=None, per_sequence=False, dialect='default')
+### chordseq.ngrams(sequences, n=(2, 3, 4), , level='triads', collapse=True, relative_to='key', key=None, per_sequence=False, dialect='default', minor_reference='parallel')
 
 Counts of n-grams (tuples of chord names) pooled over `sequences`.
 
@@ -168,12 +171,14 @@ Read a query (see the module docstring for the notation); `QueryError` if it is 
 * **Return type:**
   [`Query`](_autosummary/chordseq.query.html.md#chordseq.query.Query)
 
-### chordseq.parse_roman(token)
+### chordseq.parse_roman(token, , minor=False, minor_reference='parallel')
 
 `(degree, triad index, seventh index)` of a Roman numeral; None if it is not one.
 
 The degree is semitones above the tonic. Case gives major or minor; `°7` is a
-diminished seventh chord, `ø` and `ø7` a half-diminished one.
+diminished seventh chord, `ø` and `ø7` a half-diminished one. With `minor=True` and
+`minor_reference="relative"` the numeral is read on the natural-minor scale (`VI` is
+8 semitones up); otherwise on the major scale.
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
@@ -191,14 +196,16 @@ default spelling.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Match`](_autosummary/chordseq.html.md#chordseq.Match)]
 
-### chordseq.to_roman(symbol, key, , level='triads', dialect='default')
+### chordseq.to_roman(symbol, key, , level='triads', dialect='default', minor_reference='parallel')
 
 The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
+
+`minor_reference` (see the module docstring) only changes what a *minor* `key` reads.
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### chordseq.to_roman_sequence(symbols, , key=None, level='triads', dialect='default')
+### chordseq.to_roman_sequence(symbols, , key=None, level='triads', dialect='default', minor_reference='parallel')
 
 Roman numerals of a chord sequence in `key` (estimated from the sequence when None).
 
@@ -287,9 +294,17 @@ Read a query (see the module docstring for the notation); `QueryError` if it is 
 
 Roman numerals: chords relative to a key, both ways.
 
-One chromatic scheme, measured from the key’s tonic whether the key is major or minor
-(so `bIII`, `bVI`, `bVII` in a minor key, and `to_roman` and `parse_roman` round-trip):
-`I bII II bIII III IV #IV V bVI VI bVII VII`. Upper case is major, lower case minor,
+Degrees are semitones above the key’s tonic. Two ways to name them in a minor key, chosen by
+`minor_reference` (`to_roman` and `parse_roman` round-trip under either):
+
+- `"parallel"` (the default, the pop/jazz convention): one chromatic scheme read on the MAJOR
+  scale in every key, so a minor key reads `i bIII iv bVI bVII`:
+  `I bII II bIII III IV #IV V bVI VI bVII VII`.
+- `"relative"`: a minor key is read on its own natural-minor scale, so it reads
+  `i III iv VI VII` (the classical convention; what a learner who thinks “relative major”
+  expects): `I bII II III #III IV #IV V VI #VI VII #VII`. A major key is unaffected.
+
+Upper case is major, lower case minor,
 `°` diminished, `ø` half-diminished (`ø7`), `+` augmented, `sus` suspended or
 power; the seventh follows as `7`, `maj7` or (after `°`) `°7`.
 
@@ -301,16 +316,39 @@ power; the seventh follows as `7`, `maj7` or (after `°`) `°7`.
 ['vi', 'IV', 'I', 'V']
 >>> parse_roman("V7"), parse_roman("bVII"), parse_roman("Am")
 ((7, 0, 1), (10, 0, 0), None)
+>>> [to_roman(c, Key(9, minor=True)) for c in ("Am", "F", "C", "G")]
+['i', 'bVI', 'bIII', 'bVII']
+>>> [to_roman(c, Key(9, minor=True), minor_reference="relative") for c in ("Am", "F", "C", "G")]
+['i', 'VI', 'III', 'VII']
+>>> parse_roman("VI", minor=True, minor_reference="relative")
+(8, 0, 0)
 ```
+
+### Module Attributes
+
+| [`NUMERALS_RELATIVE`](_autosummary/chordseq.roman.html.md#chordseq.roman.NUMERALS_RELATIVE)   | Names of the twelve degrees in a minor key read on its natural-minor scale (`minor_reference="relative"`).   |
+|----------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
 
 ### Functions
 
-| [`is_roman`](_autosummary/chordseq.roman.html.md#chordseq.roman.is_roman)(token)                                   | Whether `token` is a Roman-numeral chord as [`parse_roman()`](_autosummary/chordseq.roman.html.md#chordseq.roman.parse_roman) reads them.   |
-|----------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
-| [`parse_roman`](_autosummary/chordseq.roman.html.md#chordseq.roman.parse_roman)(token)                                | `(degree, triad index, seventh index)` of a Roman numeral; None if it is not one.                                        |
-| [`roman_from_parts`](_autosummary/chordseq.roman.html.md#chordseq.roman.roman_from_parts)(parts, \*[, level])              | The Roman numeral for `(degree, triad, seventh)` (degree = semitones above the tonic).                                   |
-| [`to_roman`](_autosummary/chordseq.roman.html.md#chordseq.roman.to_roman)(symbol, key, \*[, level, dialect])       | The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.                                                 |
-| [`to_roman_sequence`](_autosummary/chordseq.roman.html.md#chordseq.roman.to_roman_sequence)(symbols, \*[, key, level, ...]) | Roman numerals of a chord sequence in `key` (estimated from the sequence when None).                                     |
+| [`check_minor_reference`](_autosummary/chordseq.roman.html.md#chordseq.roman.check_minor_reference)(minor_reference)            | `minor_reference` if it is one of `MINOR_REFERENCES`; a `ValueError` naming them otherwise.                            |
+|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| [`is_roman`](_autosummary/chordseq.roman.html.md#chordseq.roman.is_roman)(token)                                   | Whether `token` is a Roman-numeral chord as [`parse_roman()`](_autosummary/chordseq.roman.html.md#chordseq.roman.parse_roman) reads them. |
+| [`parse_roman`](_autosummary/chordseq.roman.html.md#chordseq.roman.parse_roman)(token, \*[, minor, minor_reference])  | `(degree, triad index, seventh index)` of a Roman numeral; None if it is not one.                                      |
+| [`roman_from_parts`](_autosummary/chordseq.roman.html.md#chordseq.roman.roman_from_parts)(parts, \*[, level, minor, ...])  | The Roman numeral for `(degree, triad, seventh)` (degree = semitones above the tonic).                                 |
+| [`to_roman`](_autosummary/chordseq.roman.html.md#chordseq.roman.to_roman)(symbol, key, \*[, level, dialect, ...])  | The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.                                               |
+| [`to_roman_sequence`](_autosummary/chordseq.roman.html.md#chordseq.roman.to_roman_sequence)(symbols, \*[, key, level, ...]) | Roman numerals of a chord sequence in `key` (estimated from the sequence when None).                                   |
+
+### chordseq.roman.NUMERALS_RELATIVE *= ('I', 'bII', 'II', 'III', '#III', 'IV', '#IV', 'V', 'VI', '#VI', 'VII', '#VII')*
+
+Names of the twelve degrees in a minor key read on its natural-minor scale (`minor_reference="relative"`).
+
+### chordseq.roman.check_minor_reference(minor_reference)
+
+`minor_reference` if it is one of `MINOR_REFERENCES`; a `ValueError` naming them otherwise.
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 ### chordseq.roman.is_roman(token)
 
@@ -319,31 +357,37 @@ Whether `token` is a Roman-numeral chord as [`parse_roman()`](_autosummary/chord
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### chordseq.roman.parse_roman(token)
+### chordseq.roman.parse_roman(token, , minor=False, minor_reference='parallel')
 
 `(degree, triad index, seventh index)` of a Roman numeral; None if it is not one.
 
 The degree is semitones above the tonic. Case gives major or minor; `°7` is a
-diminished seventh chord, `ø` and `ø7` a half-diminished one.
+diminished seventh chord, `ø` and `ø7` a half-diminished one. With `minor=True` and
+`minor_reference="relative"` the numeral is read on the natural-minor scale (`VI` is
+8 semitones up); otherwise on the major scale.
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### chordseq.roman.roman_from_parts(parts, , level='triads')
+### chordseq.roman.roman_from_parts(parts, , level='triads', minor=False, minor_reference='parallel')
 
 The Roman numeral for `(degree, triad, seventh)` (degree = semitones above the tonic).
+
+`minor` says the key is minor; it matters only with `minor_reference="relative"`.
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### chordseq.roman.to_roman(symbol, key, , level='triads', dialect='default')
+### chordseq.roman.to_roman(symbol, key, , level='triads', dialect='default', minor_reference='parallel')
 
 The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
+
+`minor_reference` (see the module docstring) only changes what a *minor* `key` reads.
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### chordseq.roman.to_roman_sequence(symbols, , key=None, level='triads', dialect='default')
+### chordseq.roman.to_roman_sequence(symbols, , key=None, level='triads', dialect='default', minor_reference='parallel')
 
 Roman numerals of a chord sequence in `key` (estimated from the sequence when None).
 
@@ -479,16 +523,18 @@ Inverse of [`parts_token()`](_autosummary/chordseq.tokens.html.md#chordseq.token
 
 # About this build
 
-This documentation was built on **2026-11-23 15:55 UTC** from commit <a href="https://github.com/thorwhalen/chordseq/commit/6ce3555ad8b271f304a955663b44184dc34995cb"><code>6ce3555</code></a> on branch <code>main</code>, for **chordseq 0.0.1** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-11-29 17:53 UTC** from commit <a href="https://github.com/thorwhalen/chordseq/commit/b63a0ae8fb3ec49bc094843e785ad178f61b2076"><code>b63a0ae</code></a> on branch <code>main</code>, for **chordseq 0.0.2** (from <code>pyproject.toml</code>).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.0.2) is behind the latest release on PyPI (0.0.3): `pip install chordseq` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                            |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/chordseq/commit/6ce3555ad8b271f304a955663b44184dc34995cb"><code>6ce3555ad8b271f304a955663b44184dc34995cb</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/chordseq/commit/b63a0ae8fb3ec49bc094843e785ad178f61b2076"><code>b63a0ae8fb3ec49bc094843e785ad178f61b2076</code></a> |
 | Branch              | <code>main</code>                                                                                                                                          |
 | Tags at this commit | none                                                                                                                                                       |
 | Working tree        | clean                                                                                                                                                      |
@@ -499,9 +545,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/chordseq</code>                                                           |
-| Run          | <a href="https://github.com/thorwhalen/chordseq/actions/runs/45210334729">45210334729</a>  |
+| Run          | <a href="https://github.com/thorwhalen/chordseq/actions/runs/46291976027">46291976027</a>  |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>6ce3555ad8b271f304a955663b44184dc34995cb</code> (in the history of the built commit) |
+| Event commit | <code>b63a0ae8fb3ec49bc094843e785ad178f61b2076</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -526,13 +572,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-<code>chordseq</code> is not on PyPI.
+Latest release: <a href="https://pypi.org/project/chordseq/0.0.3/">0.0.3</a>, newer than the documented version (0.0.2).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/chordseq && cd chordseq
-git checkout 6ce3555ad8b271f304a955663b44184dc34995cb
+git checkout b63a0ae8fb3ec49bc094843e785ad178f61b2076
 pip install "epythet==0.2.25"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

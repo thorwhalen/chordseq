@@ -4,10 +4,17 @@ chordseq.roman
 .. automodule:: chordseq.roman
 
    
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      NUMERALS_RELATIVE
+   
    .. rubric:: Functions
 
    .. autosummary::
    
+      check_minor_reference
       is_roman
       parse_roman
       roman_from_parts
