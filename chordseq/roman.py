@@ -1,8 +1,16 @@
 """Roman numerals: chords relative to a key, both ways.
 
-One chromatic scheme, measured from the key's tonic whether the key is major or minor
-(so ``bIII``, ``bVI``, ``bVII`` in a minor key, and ``to_roman`` and ``parse_roman`` round-trip):
-``I bII II bIII III IV #IV V bVI VI bVII VII``. Upper case is major, lower case minor,
+Degrees are semitones above the key's tonic. Two ways to name them in a minor key, chosen by
+``minor_reference`` (``to_roman`` and ``parse_roman`` round-trip under either):
+
+- ``"parallel"`` (the default, the pop/jazz convention): one chromatic scheme read on the MAJOR
+  scale in every key, so a minor key reads ``i bIII iv bVI bVII``:
+  ``I bII II bIII III IV #IV V bVI VI bVII VII``.
+- ``"relative"``: a minor key is read on its own natural-minor scale, so it reads
+  ``i III iv VI VII`` (the classical convention; what a learner who thinks "relative major"
+  expects): ``I bII II III #III IV #IV V VI #VI VII #VII``. A major key is unaffected.
+
+Upper case is major, lower case minor,
 ``°`` diminished, ``ø`` half-diminished (``ø7``), ``+`` augmented, ``sus`` suspended or
 power; the seventh follows as ``7``, ``maj7`` or (after ``°``) ``°7``.
 
@@ -13,6 +21,12 @@ power; the seventh follows as ``7``, ``maj7`` or (after ``°``) ``°7``.
 ['vi', 'IV', 'I', 'V']
 >>> parse_roman("V7"), parse_roman("bVII"), parse_roman("Am")
 ((7, 0, 1), (10, 0, 0), None)
+>>> [to_roman(c, Key(9, minor=True)) for c in ("Am", "F", "C", "G")]
+['i', 'bVI', 'bIII', 'bVII']
+>>> [to_roman(c, Key(9, minor=True), minor_reference="relative") for c in ("Am", "F", "C", "G")]
+['i', 'VI', 'III', 'VII']
+>>> parse_roman("VI", minor=True, minor_reference="relative")
+(8, 0, 0)
 """
 
 from __future__ import annotations
@@ -45,7 +59,19 @@ NUMERALS = (
     "bVII",
     "VII",
 )
+MINOR_REFERENCES = ("parallel", "relative")
+DEFAULT_MINOR_REFERENCE = "parallel"
+#: Names of the twelve degrees in a minor key read on its natural-minor scale (``minor_reference="relative"``).
+NUMERALS_RELATIVE = ("I", "bII", "II", "III", "#III", "IV", "#IV", "V", "VI", "#VI", "VII", "#VII")
 _DEGREE = {"I": 0, "II": 2, "III": 4, "IV": 5, "V": 7, "VI": 9, "VII": 11}
+_DEGREE_RELATIVE = {"I": 0, "II": 2, "III": 3, "IV": 5, "V": 7, "VI": 8, "VII": 10}
+
+
+def check_minor_reference(minor_reference: str) -> str:
+    """``minor_reference`` if it is one of :data:`MINOR_REFERENCES`; a ``ValueError`` naming them otherwise."""
+    if minor_reference not in MINOR_REFERENCES:
+        raise ValueError(f"minor_reference must be one of {MINOR_REFERENCES}, not {minor_reference!r}")
+    return minor_reference
 _ROMAN_RE = re.compile(
     r"(?P<acc>[b#]?)(?P<num>VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)"
     r"(?P<q>°|o|ø|\+|sus)?(?P<sev>maj7|M7|7)?"
@@ -57,17 +83,21 @@ def is_roman(token: str) -> bool:
     return _ROMAN_RE.fullmatch(token) is not None
 
 
-def parse_roman(token: str) -> Parts | None:
+def parse_roman(token: str, *, minor: bool = False, minor_reference: str = DEFAULT_MINOR_REFERENCE) -> Parts | None:
     """``(degree, triad index, seventh index)`` of a Roman numeral; None if it is not one.
 
     The degree is semitones above the tonic. Case gives major or minor; ``°7`` is a
-    diminished seventh chord, ``ø`` and ``ø7`` a half-diminished one.
+    diminished seventh chord, ``ø`` and ``ø7`` a half-diminished one. With ``minor=True`` and
+    ``minor_reference="relative"`` the numeral is read on the natural-minor scale (``VI`` is
+    8 semitones up); otherwise on the major scale.
     """
+    check_minor_reference(minor_reference)
     m = _ROMAN_RE.fullmatch(token)
     if m is None:
         return None
     num = m["num"]
-    degree = (_DEGREE[num.upper()] + {"b": -1, "#": 1, "": 0}[m["acc"]]) % 12
+    steps = _DEGREE_RELATIVE if (minor and minor_reference == "relative") else _DEGREE
+    degree = (steps[num.upper()] + {"b": -1, "#": 1, "": 0}[m["acc"]]) % 12
     q, sev = m["q"], m["sev"]
     if q == "sus":
         triad = TRIADS.index("open")
@@ -86,15 +116,26 @@ def parse_roman(token: str) -> Parts | None:
     return degree, triad, seventh
 
 
-def roman_from_parts(parts: Parts, *, level: str = DEFAULT_LEVEL) -> str:
-    """The Roman numeral for ``(degree, triad, seventh)`` (degree = semitones above the tonic)."""
+def roman_from_parts(
+    parts: Parts,
+    *,
+    level: str = DEFAULT_LEVEL,
+    minor: bool = False,
+    minor_reference: str = DEFAULT_MINOR_REFERENCE,
+) -> str:
+    """The Roman numeral for ``(degree, triad, seventh)`` (degree = semitones above the tonic).
+
+    ``minor`` says the key is minor; it matters only with ``minor_reference="relative"``.
+    """
     check_level(level)
+    check_minor_reference(minor_reference)
     degree, triad, seventh = parts
     if level == "root":
         triad = seventh = 0
     elif level == "triads":
         seventh = 0
-    name, kind, sev = NUMERALS[degree % 12], TRIADS[triad], SEVENTHS[seventh]
+    table = NUMERALS_RELATIVE if (minor and minor_reference == "relative") else NUMERALS
+    name, kind, sev = table[degree % 12], TRIADS[triad], SEVENTHS[seventh]
     if kind == "minor":
         name = name.lower()
     if kind == "diminished":
@@ -115,13 +156,19 @@ def to_roman(
     *,
     level: str = DEFAULT_LEVEL,
     dialect: str | Dialect = "default",
+    minor_reference: str = DEFAULT_MINOR_REFERENCE,
 ) -> str | None:
-    """The Roman numeral of ``symbol`` in ``key``; None if ``symbol`` is not a chord."""
+    """The Roman numeral of ``symbol`` in ``key``; None if ``symbol`` is not a chord.
+
+    ``minor_reference`` (see the module docstring) only changes what a *minor* ``key`` reads.
+    """
     parts = chord_parts(symbol, dialect=dialect)
     if parts is None:
         return None
     root, triad, seventh = parts
-    return roman_from_parts(((root - key.tonic) % 12, triad, seventh), level=level)
+    return roman_from_parts(
+        ((root - key.tonic) % 12, triad, seventh), level=level, minor=key.minor, minor_reference=minor_reference
+    )
 
 
 def to_roman_sequence(
@@ -130,6 +177,7 @@ def to_roman_sequence(
     key: Key | None = None,
     level: str = DEFAULT_LEVEL,
     dialect: str | Dialect = "default",
+    minor_reference: str = DEFAULT_MINOR_REFERENCE,
 ) -> list[str | None]:
     """Roman numerals of a chord sequence in ``key`` (estimated from the sequence when None)."""
     symbols = list(symbols)
@@ -137,4 +185,4 @@ def to_roman_sequence(
         key = estimate_key(symbols, dialect=dialect)
     if key is None:
         return [None] * len(symbols)
-    return [to_roman(s, key, level=level, dialect=dialect) for s in symbols]
+    return [to_roman(s, key, level=level, dialect=dialect, minor_reference=minor_reference) for s in symbols]

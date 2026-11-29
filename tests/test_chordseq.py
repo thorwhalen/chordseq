@@ -100,3 +100,30 @@ def test_ngram_sizes_and_pooling():
 def test_to_roman_sequence():
     assert to_roman_sequence(["G", "D", "Em", "C", "G"]) == ["I", "V", "vi", "IV", "I"]
     assert to_roman_sequence(["Em", "N", "G"], key=Key(7)) == ["vi", None, "I"]
+
+
+def test_minor_reference_relative_reads_a_minor_key_on_its_own_scale():
+    am = Key(9, minor=True)
+    chords = ["Am", "Dm", "Em", "F", "C", "G", "E", "Bdim"]
+    assert to_roman_sequence(chords, key=am) == ["i", "iv", "v", "bVI", "bIII", "bVII", "V", "ii°"]
+    assert to_roman_sequence(chords, key=am, minor_reference="relative") == ["i", "iv", "v", "VI", "III", "VII", "V", "ii°"]
+    # a major key is unaffected, and so is the default
+    assert to_roman_sequence(["C", "Ab", "Bb"], key=Key(0), minor_reference="relative") == ["I", "bVI", "bVII"]
+
+
+def test_minor_reference_round_trips_and_validates():
+    import pytest
+    from chordseq.roman import NUMERALS_RELATIVE, parse_roman, roman_from_parts
+    for degree in range(12):
+        for triad in (0, 1):
+            tok = roman_from_parts((degree, triad, 0), minor=True, minor_reference="relative")
+            assert parse_roman(tok, minor=True, minor_reference="relative") == (degree, triad, 0), tok
+    assert len(set(NUMERALS_RELATIVE)) == 12
+    with pytest.raises(ValueError, match="minor_reference"):
+        to_roman_sequence(["Am"], key=Key(9, minor=True), minor_reference="nope")
+
+
+def test_ngrams_minor_reference():
+    seq = ["Am", "F", "C", "G"] * 3
+    c = ngrams([seq], 2, key=Key(9, minor=True), minor_reference="relative")
+    assert ("i", "VI") in c and ("VI", "III") in c
