@@ -62,7 +62,20 @@ NUMERALS = (
 MINOR_REFERENCES = ("parallel", "relative")
 DEFAULT_MINOR_REFERENCE = "parallel"
 #: Names of the twelve degrees in a minor key read on its natural-minor scale (``minor_reference="relative"``).
-NUMERALS_RELATIVE = ("I", "bII", "II", "III", "#III", "IV", "#IV", "V", "VI", "#VI", "VII", "#VII")
+NUMERALS_RELATIVE = (
+    "I",
+    "bII",
+    "II",
+    "III",
+    "#III",
+    "IV",
+    "#IV",
+    "V",
+    "VI",
+    "#VI",
+    "VII",
+    "#VII",
+)
 _DEGREE = {"I": 0, "II": 2, "III": 4, "IV": 5, "V": 7, "VI": 9, "VII": 11}
 _DEGREE_RELATIVE = {"I": 0, "II": 2, "III": 3, "IV": 5, "V": 7, "VI": 8, "VII": 10}
 
@@ -70,8 +83,12 @@ _DEGREE_RELATIVE = {"I": 0, "II": 2, "III": 3, "IV": 5, "V": 7, "VI": 8, "VII": 
 def check_minor_reference(minor_reference: str) -> str:
     """``minor_reference`` if it is one of :data:`MINOR_REFERENCES`; a ``ValueError`` naming them otherwise."""
     if minor_reference not in MINOR_REFERENCES:
-        raise ValueError(f"minor_reference must be one of {MINOR_REFERENCES}, not {minor_reference!r}")
+        raise ValueError(
+            f"minor_reference must be one of {MINOR_REFERENCES}, not {minor_reference!r}"
+        )
     return minor_reference
+
+
 _ROMAN_RE = re.compile(
     r"(?P<acc>[b#]?)(?P<num>VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)"
     r"(?P<q>°|o|ø|\+|sus)?(?P<sev>maj7|M7|7)?"
@@ -83,7 +100,9 @@ def is_roman(token: str) -> bool:
     return _ROMAN_RE.fullmatch(token) is not None
 
 
-def parse_roman(token: str, *, minor: bool = False, minor_reference: str = DEFAULT_MINOR_REFERENCE) -> Parts | None:
+def parse_roman(
+    token: str, *, minor: bool = False, minor_reference: str = DEFAULT_MINOR_REFERENCE
+) -> Parts | None:
     """``(degree, triad index, seventh index)`` of a Roman numeral; None if it is not one.
 
     The degree is semitones above the tonic. Case gives major or minor; ``°7`` is a
@@ -167,7 +186,10 @@ def to_roman(
         return None
     root, triad, seventh = parts
     return roman_from_parts(
-        ((root - key.tonic) % 12, triad, seventh), level=level, minor=key.minor, minor_reference=minor_reference
+        ((root - key.tonic) % 12, triad, seventh),
+        level=level,
+        minor=key.minor,
+        minor_reference=minor_reference,
     )
 
 
@@ -185,4 +207,7 @@ def to_roman_sequence(
         key = estimate_key(symbols, dialect=dialect)
     if key is None:
         return [None] * len(symbols)
-    return [to_roman(s, key, level=level, dialect=dialect, minor_reference=minor_reference) for s in symbols]
+    return [
+        to_roman(s, key, level=level, dialect=dialect, minor_reference=minor_reference)
+        for s in symbols
+    ]

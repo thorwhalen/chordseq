@@ -96,7 +96,9 @@ def ngrams(
     return pooled
 
 
-def _count(sequence, sizes, level, collapse, relative_to, key, dialect, minor_reference) -> Counter:
+def _count(
+    sequence, sizes, level, collapse, relative_to, key, dialect, minor_reference
+) -> Counter:
     items = list(sequence)
     runs, _ = encode(items, level=level, collapse=collapse, dialect=dialect)
     parts = [token_parts(char) for char, _, _ in runs]
@@ -118,6 +120,11 @@ def _name_window(window, relative_to, key, level, minor_reference) -> tuple[str,
     tonic = window[0][0] if relative_to == "first" else key.tonic
     minor = relative_to == "key" and key.minor
     return tuple(
-        roman_from_parts(((root - tonic) % 12, triad, seventh), level=level, minor=minor, minor_reference=minor_reference)
+        roman_from_parts(
+            ((root - tonic) % 12, triad, seventh),
+            level=level,
+            minor=minor,
+            minor_reference=minor_reference,
+        )
         for root, triad, seventh in window
     )
