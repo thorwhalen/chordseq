@@ -69,6 +69,7 @@ def ngrams(
     key: Key | None = None,
     per_sequence: bool = False,
     dialect: str | Dialect = "default",
+    minor_reference: str = "parallel",
 ) -> Counter | list[Counter]:
     """Counts of n-grams (tuples of chord names) pooled over ``sequences``.
 
@@ -84,7 +85,7 @@ def ngrams(
     if not sizes or min(sizes) < 1:
         raise ValueError(f"n-gram sizes must be positive, not {sizes!r}")
     results = [
-        _count(seq, sizes, level, collapse, relative_to, key, dialect)
+        _count(seq, sizes, level, collapse, relative_to, key, dialect, minor_reference)
         for seq in sequences
     ]
     if per_sequence:
@@ -95,7 +96,7 @@ def ngrams(
     return pooled
 
 
-def _count(sequence, sizes, level, collapse, relative_to, key, dialect) -> Counter:
+def _count(sequence, sizes, level, collapse, relative_to, key, dialect, minor_reference) -> Counter:
     items = list(sequence)
     runs, _ = encode(items, level=level, collapse=collapse, dialect=dialect)
     parts = [token_parts(char) for char, _, _ in runs]
@@ -107,15 +108,16 @@ def _count(sequence, sizes, level, collapse, relative_to, key, dialect) -> Count
             window = parts[start : start + size]
             if None in window:
                 continue
-            counter[_name_window(window, relative_to, key, level)] += 1
+            counter[_name_window(window, relative_to, key, level, minor_reference)] += 1
     return counter
 
 
-def _name_window(window, relative_to, key, level) -> tuple[str, ...]:
+def _name_window(window, relative_to, key, level, minor_reference) -> tuple[str, ...]:
     if relative_to is None:
         return tuple(_chord_name(p) for p in window)
     tonic = window[0][0] if relative_to == "first" else key.tonic
+    minor = relative_to == "key" and key.minor
     return tuple(
-        roman_from_parts(((root - tonic) % 12, triad, seventh), level=level)
+        roman_from_parts(((root - tonic) % 12, triad, seventh), level=level, minor=minor, minor_reference=minor_reference)
         for root, triad, seventh in window
     )
