@@ -36,7 +36,7 @@ Whitespace-separated items, like a regular expression over chords:
 | Item | Means |
 |---|---|
 | `Am`, `E7`, `F#m7b5` | a chord symbol |
-| `vi`, `V7`, `bVII`, `ii`, `viiø7` | a Roman numeral (upper major, lower minor, `°` `ø` `+` `sus`) |
+| `vi`, `V7`, `bVII`, `ii`, `viiø7` | a Roman numeral (upper major, lower minor, `°` `ø` `+` `sus`; `9` `11` `13` read as a seventh, `6` `add9` are ignored) |
 | `.` | any one chord |
 | `E\|E7` | either (no spaces) |
 | `E7?` | optional |

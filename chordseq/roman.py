@@ -12,7 +12,9 @@ Degrees are semitones above the key's tonic. Two ways to name them in a minor ke
 
 Upper case is major, lower case minor,
 ``°`` diminished, ``ø`` half-diminished (``ø7``), ``+`` augmented, ``sus`` suspended or
-power; the seventh follows as ``7``, ``maj7`` or (after ``°``) ``°7``.
+power; the seventh follows as ``7``, ``maj7`` or (after ``°``) ``°7``. The extensions
+``9``, ``11``, ``13`` read as a seventh and ``6``, ``add9`` are ignored, as ``chord_parts`` reads
+the chords they name; ``sus2``/``sus4`` read as ``sus``.
 
 >>> from chordsym import Key
 >>> to_roman("Am", Key(0)), to_roman("G7", Key(0), level="tetrads"), to_roman("Bb", Key(0))
@@ -91,7 +93,7 @@ def check_minor_reference(minor_reference: str) -> str:
 
 _ROMAN_RE = re.compile(
     r"(?P<acc>[b#]?)(?P<num>VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)"
-    r"(?P<q>°|o|ø|\+|sus)?(?P<sev>maj7|M7|7)?"
+    r"(?P<q>°|o|ø|\+|sus[24]?)?(?P<sev>maj7|M7|Δ7?|7|9|11|13|6|add9)?(?P<tail>sus[24]?)?"
 )
 
 
@@ -117,8 +119,12 @@ def parse_roman(
     num = m["num"]
     steps = _DEGREE_RELATIVE if (minor and minor_reference == "relative") else _DEGREE
     degree = (steps[num.upper()] + {"b": -1, "#": 1, "": 0}[m["acc"]]) % 12
-    q, sev = m["q"], m["sev"]
-    if q == "sus":
+    q, sev, tail = m["q"], m["sev"], m["tail"]
+    if q and tail:  # one suspension at most
+        return None
+    if q in ("°", "o", "ø") and sev in ("9", "11", "13", "6", "add9"):
+        return None  # no diminished sixth or ninth chords here
+    if (q or tail or "").startswith("sus"):
         triad = TRIADS.index("open")
     elif q == "+":
         triad = TRIADS.index("augmented")
@@ -126,11 +132,11 @@ def parse_roman(
         triad = TRIADS.index("diminished")
     else:
         triad = TRIADS.index("minor" if num.islower() else "major")
-    if sev in ("maj7", "M7"):
+    if sev in ("maj7", "M7", "Δ7", "Δ"):
         seventh = SEVENTHS.index("maj7")
-    elif sev == "7" or q == "ø":
-        seventh = SEVENTHS.index("dim7" if q in ("°", "o") else "7")
-    else:
+    elif sev in ("7", "9", "11", "13") or q == "ø":
+        seventh = SEVENTHS.index("dim7" if q in ("°", "o") and sev == "7" else "7")
+    else:  # a sixth or an added ninth is ignored, as chord_parts ignores it
         seventh = 0
     return degree, triad, seventh
 
