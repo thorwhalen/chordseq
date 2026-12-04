@@ -154,3 +154,39 @@ def test_ngrams_minor_reference():
     seq = ["Am", "F", "C", "G"] * 3
     c = ngrams([seq], 2, key=Key(9, minor=True), minor_reference="relative")
     assert ("i", "VI") in c and ("VI", "III") in c
+
+
+@pytest.mark.parametrize(
+    "numeral, same_as",
+    [
+        ("ii9", "ii7"),
+        ("V13", "V7"),
+        ("V11", "V7"),
+        ("I6", "I"),
+        ("vi6", "vi"),
+        ("Iadd9", "I"),
+        ("Vsus4", "Vsus"),
+        ("Vsus2", "Vsus"),
+        ("V7sus4", "V7sus"),
+        ("IΔ7", "Imaj7"),
+        ("IΔ", "Imaj7"),
+    ],
+)
+def test_roman_extensions_fold_onto_the_triad_and_seventh(numeral, same_as):
+    from chordseq import parse_roman
+
+    assert parse_roman(numeral) == parse_roman(same_as) is not None
+
+
+def test_roman_extensions_not_read():
+    from chordseq import parse_roman
+
+    for numeral in ("vii°9", "vii°6", "Vsus4sus2", "V7sus4sus4", "I69"):
+        assert parse_roman(numeral) is None
+
+
+def test_queries_take_roman_extensions():
+    seq = ["Dm9", "G13", "Cmaj7", "Am7", "Dm7", "G7", "C6"]
+    assert spans("ii9 V13 Imaj7", seq, level="tetrads") == [(0, 3)]
+    assert spans("ii V I", seq) == [(0, 3), (4, 7)]
+    assert spans("I6", ["C6", "Am"]) == [(0, 1)]
