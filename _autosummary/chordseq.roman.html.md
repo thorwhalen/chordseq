@@ -14,7 +14,9 @@ Degrees are semitones above the key’s tonic. Two ways to name them in a minor 
 
 Upper case is major, lower case minor,
 `°` diminished, `ø` half-diminished (`ø7`), `+` augmented, `sus` suspended or
-power; the seventh follows as `7`, `maj7` or (after `°`) `°7`.
+power; the seventh follows as `7`, `maj7` or (after `°`) `°7`. The extensions
+`9`, `11`, `13` read as a seventh and `6`, `add9` are ignored, as `chord_parts` reads
+the chords they name; `sus2`/`sus4` read as `sus`.
 
 ```pycon
 >>> from chordsym import Key

@@ -1,4 +1,4 @@
-> built 2026-11-29 17:53 UTC from b63a0ae (main) · chordseq 0.0.2. Details: build_info.json
+> built 2026-12-04 22:16 UTC from dfd5ee7 (main) · chordseq 0.0.3. Details: build_info.json
 
 # index.html.md
 
@@ -39,14 +39,14 @@ ngrams(progressions, n=4, dialect="chordonomicon").most_common(5)
 
 Whitespace-separated items, like a regular expression over chords:
 
-| Item                              | Means                                                         |
-|-----------------------------------|---------------------------------------------------------------|
-| `Am`, `E7`, `F#m7b5`              | a chord symbol                                                |
-| `vi`, `V7`, `bVII`, `ii`, `viiø7` | a Roman numeral (upper major, lower minor, `°` `ø` `+` `sus`) |
-| `.`                               | any one chord                                                 |
-| `E|E7`                            | either (no spaces)                                            |
-| `E7?`                             | optional                                                      |
-| `*` (alone, or after an item)     | any run of chords, as few as will do                          |
+| Item                              | Means                                                                                                                  |
+|-----------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| `Am`, `E7`, `F#m7b5`              | a chord symbol                                                                                                         |
+| `vi`, `V7`, `bVII`, `ii`, `viiø7` | a Roman numeral (upper major, lower minor, `°` `ø` `+` `sus`; `9` `11` `13` read as a seventh, `6` `add9` are ignored) |
+| `.`                               | any one chord                                                                                                          |
+| `E|E7`                            | either (no spaces)                                                                                                     |
+| `E7?`                             | optional                                                                                                               |
+| `*` (alone, or after an item)     | any run of chords, as few as will do                                                                                   |
 
 `E(7)` is refused with a hint: parentheses already mean alterations in chord symbols. Chord symbols and Roman numerals do not mix in a query.
 
@@ -306,7 +306,9 @@ Degrees are semitones above the key’s tonic. Two ways to name them in a minor 
 
 Upper case is major, lower case minor,
 `°` diminished, `ø` half-diminished (`ø7`), `+` augmented, `sus` suspended or
-power; the seventh follows as `7`, `maj7` or (after `°`) `°7`.
+power; the seventh follows as `7`, `maj7` or (after `°`) `°7`. The extensions
+`9`, `11`, `13` read as a seventh and `6`, `add9` are ignored, as `chord_parts` reads
+the chords they name; `sus2`/`sus4` read as `sus`.
 
 ```pycon
 >>> from chordsym import Key
@@ -523,18 +525,18 @@ Inverse of [`parts_token()`](_autosummary/chordseq.tokens.html.md#chordseq.token
 
 # About this build
 
-This documentation was built on **2026-11-29 17:53 UTC** from commit <a href="https://github.com/thorwhalen/chordseq/commit/b63a0ae8fb3ec49bc094843e785ad178f61b2076"><code>b63a0ae</code></a> on branch <code>main</code>, for **chordseq 0.0.2** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-04 22:16 UTC** from commit <a href="https://github.com/thorwhalen/chordseq/commit/dfd5ee7eb60be54a5a93b615ad0beee13cef3f71"><code>dfd5ee7</code></a> on branch <code>main</code>, for **chordseq 0.0.3** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.0.2) is behind the latest release on PyPI (0.0.3): `pip install chordseq` gives newer code than these docs describe.
+- The documented version (0.0.3) is behind the latest release on PyPI (0.0.4): `pip install chordseq` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                            |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/chordseq/commit/b63a0ae8fb3ec49bc094843e785ad178f61b2076"><code>b63a0ae8fb3ec49bc094843e785ad178f61b2076</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/chordseq/commit/dfd5ee7eb60be54a5a93b615ad0beee13cef3f71"><code>dfd5ee7eb60be54a5a93b615ad0beee13cef3f71</code></a> |
 | Branch              | <code>main</code>                                                                                                                                          |
 | Tags at this commit | none                                                                                                                                                       |
 | Working tree        | clean                                                                                                                                                      |
@@ -545,15 +547,15 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/chordseq</code>                                                           |
-| Run          | <a href="https://github.com/thorwhalen/chordseq/actions/runs/46291976027">46291976027</a>  |
+| Run          | <a href="https://github.com/thorwhalen/chordseq/actions/runs/47436489472">47436489472</a>  |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>b63a0ae8fb3ec49bc094843e785ad178f61b2076</code> (in the history of the built commit) |
+| Event commit | <code>dfd5ee7eb60be54a5a93b615ad0beee13cef3f71</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.25  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -572,14 +574,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/chordseq/0.0.3/">0.0.3</a>, newer than the documented version (0.0.2).
+Latest release: <a href="https://pypi.org/project/chordseq/0.0.4/">0.0.4</a>, newer than the documented version (0.0.3).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/chordseq && cd chordseq
-git checkout b63a0ae8fb3ec49bc094843e785ad178f61b2076
-pip install "epythet==0.2.25"
+git checkout dfd5ee7eb60be54a5a93b615ad0beee13cef3f71
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

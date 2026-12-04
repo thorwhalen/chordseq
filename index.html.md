@@ -35,14 +35,14 @@ ngrams(progressions, n=4, dialect="chordonomicon").most_common(5)
 
 Whitespace-separated items, like a regular expression over chords:
 
-| Item                              | Means                                                         |
-|-----------------------------------|---------------------------------------------------------------|
-| `Am`, `E7`, `F#m7b5`              | a chord symbol                                                |
-| `vi`, `V7`, `bVII`, `ii`, `viiø7` | a Roman numeral (upper major, lower minor, `°` `ø` `+` `sus`) |
-| `.`                               | any one chord                                                 |
-| `E|E7`                            | either (no spaces)                                            |
-| `E7?`                             | optional                                                      |
-| `*` (alone, or after an item)     | any run of chords, as few as will do                          |
+| Item                              | Means                                                                                                                  |
+|-----------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| `Am`, `E7`, `F#m7b5`              | a chord symbol                                                                                                         |
+| `vi`, `V7`, `bVII`, `ii`, `viiø7` | a Roman numeral (upper major, lower minor, `°` `ø` `+` `sus`; `9` `11` `13` read as a seventh, `6` `add9` are ignored) |
+| `.`                               | any one chord                                                                                                          |
+| `E|E7`                            | either (no spaces)                                                                                                     |
+| `E7?`                             | optional                                                                                                               |
+| `*` (alone, or after an item)     | any run of chords, as few as will do                                                                                   |
 
 `E(7)` is refused with a hint: parentheses already mean alterations in chord symbols. Chord symbols and Roman numerals do not mix in a query.
 

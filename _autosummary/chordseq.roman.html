@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e3a6060d"></script>
+    <script src="../_static/documentation_options.js?v=47de8214"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.0.2" />
+  <meta name="docsearch:version" content="0.0.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -389,7 +389,9 @@ expects): <code class="docutils literal notranslate"><span class="pre">I</span> 
 </ul>
 <p>Upper case is major, lower case minor,
 <code class="docutils literal notranslate"><span class="pre">°</span></code> diminished, <code class="docutils literal notranslate"><span class="pre">ø</span></code> half-diminished (<code class="docutils literal notranslate"><span class="pre">ø7</span></code>), <code class="docutils literal notranslate"><span class="pre">+</span></code> augmented, <code class="docutils literal notranslate"><span class="pre">sus</span></code> suspended or
-power; the seventh follows as <code class="docutils literal notranslate"><span class="pre">7</span></code>, <code class="docutils literal notranslate"><span class="pre">maj7</span></code> or (after <code class="docutils literal notranslate"><span class="pre">°</span></code>) <code class="docutils literal notranslate"><span class="pre">°7</span></code>.</p>
+power; the seventh follows as <code class="docutils literal notranslate"><span class="pre">7</span></code>, <code class="docutils literal notranslate"><span class="pre">maj7</span></code> or (after <code class="docutils literal notranslate"><span class="pre">°</span></code>) <code class="docutils literal notranslate"><span class="pre">°7</span></code>. The extensions
+<code class="docutils literal notranslate"><span class="pre">9</span></code>, <code class="docutils literal notranslate"><span class="pre">11</span></code>, <code class="docutils literal notranslate"><span class="pre">13</span></code> read as a seventh and <code class="docutils literal notranslate"><span class="pre">6</span></code>, <code class="docutils literal notranslate"><span class="pre">add9</span></code> are ignored, as <code class="docutils literal notranslate"><span class="pre">chord_parts</span></code> reads
+the chords they name; <code class="docutils literal notranslate"><span class="pre">sus2</span></code>/<code class="docutils literal notranslate"><span class="pre">sus4</span></code> read as <code class="docutils literal notranslate"><span class="pre">sus</span></code>.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">chordsym</span><span class="w"> </span><span class="kn">import</span> <span class="n">Key</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">to_roman</span><span class="p">(</span><span class="s2">"Am"</span><span class="p">,</span> <span class="n">Key</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">to_roman</span><span class="p">(</span><span class="s2">"G7"</span><span class="p">,</span> <span class="n">Key</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">level</span><span class="o">=</span><span class="s2">"tetrads"</span><span class="p">),</span> <span class="n">to_roman</span><span class="p">(</span><span class="s2">"Bb"</span><span class="p">,</span> <span class="n">Key</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
 <span class="go">('vi', 'V7', 'bVII')</span>
