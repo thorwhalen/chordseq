@@ -7,8 +7,9 @@ through the payloads.
 
 Defaults: ``level="triads"`` (``E`` matches ``E7``), transposition-invariant, inversions
 ignored, repeated chords collapsed (a chord held for four bars and one written once are the
-same, in the query too: ``C C7 F`` is ``C F`` at the triads level). Matches are overlapping, at most one per start position and transposition, and
-``*`` takes as few chords as will do.
+same, in the query too: ``C C7 F`` is ``C F`` at the triads level). Matches are
+overlapping, at most one per start position and transposition, and ``*`` takes as few
+chords as will do.
 
 >>> hits = find("Am F", ["C", "G", "Am", "Am", "F", "C"])
 >>> [(m.start, m.stop, m.items) for m in hits]
