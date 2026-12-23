@@ -7,7 +7,7 @@ through the payloads.
 
 Defaults: ``level="triads"`` (``E`` matches ``E7``), transposition-invariant, inversions
 ignored, repeated chords collapsed (a chord held for four bars and one written once are the
-same). Matches are overlapping, at most one per start position and transposition, and
+same, in the query too: ``C C7 F`` is ``C F`` at the triads level). Matches are overlapping, at most one per start position and transposition, and
 ``*`` takes as few chords as will do.
 
 >>> hits = find("Am F", ["C", "G", "Am", "Am", "F", "C"])
@@ -25,12 +25,12 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from chordsym import Dialect, Key
 
-from chordseq.query import Query, QueryError, parse_query
+from chordseq.query import Item, Query, QueryError, parse_query
 from chordseq.tokens import (
     ANY_CHORD,
     DEFAULT_LEVEL,
@@ -64,6 +64,30 @@ class Match:
         return tuple(split_item(item)[1] for item in self.items)
 
 
+def _merge_repeats(items: Iterable[Item], *, level: str) -> tuple[Item, ...]:
+    """``items`` with neighbours that are the same single chord at ``level`` made one.
+
+    What :func:`~chordseq.tokens.encode` does to the sequences when it collapses them, so
+    that ``C C7 F`` asks for the C and F runs a collapsed sequence holds. Neighbours that
+    are both optional are kept (they can match nothing), and so are items with several
+    different chords to choose from.
+    """
+
+    def _only_token(item):
+        tokens = {parts_token(parts, level=level) for parts in item.alternatives or ()}
+        return tokens.pop() if len(tokens) == 1 else None
+
+    merged: list[Item] = []
+    for item in items:
+        if merged and "" in (item.quantifier, merged[-1].quantifier):
+            chord = _only_token(item)
+            if chord is not None and chord == _only_token(merged[-1]):
+                merged[-1] = replace(merged[-1], quantifier="")
+                continue
+        merged.append(item)
+    return tuple(merged)
+
+
 def _item_regex(item, *, level: str, shift: int) -> str:
     if item.alternatives is None:
         body = ANY_CHORD
@@ -79,8 +103,9 @@ def _item_regex(item, *, level: str, shift: int) -> str:
 
 
 @lru_cache(maxsize=256)
-def _regex(query: Query, level: str, shift: int) -> re.Pattern:
-    body = "".join(_item_regex(item, level=level, shift=shift) for item in query.items)
+def _regex(query: Query, level: str, shift: int, collapse: bool) -> re.Pattern:
+    items = _merge_repeats(query.items, level=level) if collapse else query.items
+    body = "".join(_item_regex(item, level=level, shift=shift) for item in items)
     return re.compile(f"(?=({body}))")  # lookahead: overlapping matches
 
 
@@ -123,7 +148,7 @@ def search(
         text = "".join(char for char, _, _ in runs)
         found: dict[tuple[int, int], int] = {}
         for shift in shifts:
-            for m in _regex(query, level, shift).finditer(text):
+            for m in _regex(query, level, shift, collapse).finditer(text):
                 first, stop = m.start(), m.end(1)
                 if stop > first:
                     found.setdefault((first, stop), shift)
