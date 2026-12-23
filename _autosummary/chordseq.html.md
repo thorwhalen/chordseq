@@ -62,7 +62,7 @@ A query that cannot be read; the message says which item and why.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Match`](#chordseq.Match)]
 
-### chordseq.ngrams(sequences, n=(2, 3, 4), , level='triads', collapse=True, relative_to='key', key=None, per_sequence=False, dialect='default', minor_reference='parallel')
+### chordseq.ngrams(sequences, n=(2, 3, 4), `*`, level='triads', collapse=True, relative_to='key', key=None, per_sequence=False, dialect='default', minor_reference='parallel')
 
 Counts of n-grams (tuples of chord names) pooled over `sequences`.
 
@@ -79,7 +79,7 @@ Read a query (see the module docstring for the notation); `QueryError` if it is 
 * **Return type:**
   [`Query`](chordseq.query.html.md#chordseq.query.Query)
 
-### chordseq.parse_roman(token, , minor=False, minor_reference='parallel')
+### chordseq.parse_roman(token, `*`, minor=False, minor_reference='parallel')
 
 `(degree, triad index, seventh index)` of a Roman numeral; None if it is not one.
 
@@ -91,7 +91,7 @@ diminished seventh chord, `ø` and `ø7` a half-diminished one. With `minor=True
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### chordseq.search(query, sequences, , level='triads', collapse=True, transposition_invariant=True, key=None, dialect='default')
+### chordseq.search(query, sequences, `*`, level='triads', collapse=True, transposition_invariant=True, key=None, dialect='default')
 
 Matches of `query` in each sequence, lazily, in sequence then start order.
 
@@ -104,7 +104,7 @@ default spelling.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Match`](#chordseq.Match)]
 
-### chordseq.to_roman(symbol, key, , level='triads', dialect='default', minor_reference='parallel')
+### chordseq.to_roman(symbol, key, `*`, level='triads', dialect='default', minor_reference='parallel')
 
 The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
 
@@ -113,7 +113,7 @@ The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### chordseq.to_roman_sequence(symbols, , key=None, level='triads', dialect='default', minor_reference='parallel')
+### chordseq.to_roman_sequence(symbols, `*`, key=None, level='triads', dialect='default', minor_reference='parallel')
 
 Roman numerals of a chord sequence in `key` (estimated from the sequence when None).
 

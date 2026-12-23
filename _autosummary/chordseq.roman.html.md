@@ -67,7 +67,7 @@ Whether `token` is a Roman-numeral chord as [`parse_roman()`](#chordseq.roman.pa
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### chordseq.roman.parse_roman(token, , minor=False, minor_reference='parallel')
+### chordseq.roman.parse_roman(token, `*`, minor=False, minor_reference='parallel')
 
 `(degree, triad index, seventh index)` of a Roman numeral; None if it is not one.
 
@@ -79,7 +79,7 @@ diminished seventh chord, `ø` and `ø7` a half-diminished one. With `minor=True
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### chordseq.roman.roman_from_parts(parts, , level='triads', minor=False, minor_reference='parallel')
+### chordseq.roman.roman_from_parts(parts, `*`, level='triads', minor=False, minor_reference='parallel')
 
 The Roman numeral for `(degree, triad, seventh)` (degree = semitones above the tonic).
 
@@ -88,7 +88,7 @@ The Roman numeral for `(degree, triad, seventh)` (degree = semitones above the t
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### chordseq.roman.to_roman(symbol, key, , level='triads', dialect='default', minor_reference='parallel')
+### chordseq.roman.to_roman(symbol, key, `*`, level='triads', dialect='default', minor_reference='parallel')
 
 The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
 
@@ -97,7 +97,7 @@ The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### chordseq.roman.to_roman_sequence(symbols, , key=None, level='triads', dialect='default', minor_reference='parallel')
+### chordseq.roman.to_roman_sequence(symbols, `*`, key=None, level='triads', dialect='default', minor_reference='parallel')
 
 Roman numerals of a chord sequence in `key` (estimated from the sequence when None).
 

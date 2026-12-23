@@ -44,7 +44,7 @@ True
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### chordseq.tokens.chord_parts(symbol, , dialect='default')
+### chordseq.tokens.chord_parts(symbol, `*`, dialect='default')
 
 `(root, triad index, seventh index)` of a chord symbol; None if it is not a chord.
 
@@ -66,7 +66,7 @@ Runs of equal tokens as `(token, first index, last index)`.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]]
 
-### chordseq.tokens.encode(sequence, , level='triads', collapse=True, dialect='default')
+### chordseq.tokens.encode(sequence, `*`, level='triads', collapse=True, dialect='default')
 
 A sequence as token runs `(token, first, last)` over its original indices, plus its items.
 
@@ -77,7 +77,7 @@ item is its own run.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]], [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)]
 
-### chordseq.tokens.parts_token(parts, , level='triads')
+### chordseq.tokens.parts_token(parts, `*`, level='triads')
 
 The one-character token for `(root, triad, seventh)` at `level`.
 
@@ -96,7 +96,7 @@ The one-character token for `(root, triad, seventh)` at `level`.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`object`](https://docs.python.org/3/builtins/functions.html#object)]
 
-### chordseq.tokens.token(symbol, , level='triads', dialect='default')
+### chordseq.tokens.token(symbol, `*`, level='triads', dialect='default')
 
 The one-character token of a chord symbol at `level`; `NO_CHORD` if not a chord.
 

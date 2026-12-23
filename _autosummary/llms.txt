@@ -2,7 +2,6 @@
 
 > Chord-progression search in any key, n-gram counts and Roman numerals over chord-symbol sequences
 
-
 ## Pages in this subsection
 
 - [chordseq](chordseq.html.md): chordseq: search chord progressions in any key, count n-grams, name chords by key.
