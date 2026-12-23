@@ -190,3 +190,26 @@ def test_queries_take_roman_extensions():
     assert spans("ii9 V13 Imaj7", seq, level="tetrads") == [(0, 3)]
     assert spans("ii V I", seq) == [(0, 3), (4, 7)]
     assert spans("I6", ["C6", "Am"]) == [(0, 1)]
+
+
+def test_repeats_in_the_query_collapse_like_those_of_the_sequence():
+    seq = ["C", "C7", "F"]
+    assert spans("C C7 F", seq) == [(0, 3)]
+    assert spans("C C7 F", ["C", "F"]) == [(0, 2)]
+    assert spans("I I7 IV", ["G", "G7", "C"]) == [(0, 3)]
+    assert spans("C Cm F", ["C", "Cm", "F"], level="root") == [(0, 3)]
+    assert spans("C C|C7 C7 F", seq) == [(0, 3)]
+    # not the same chord at this level, or repeats kept: every chord is asked for
+    assert spans("C C7 F", ["C", "F"], level="tetrads") == []
+    assert spans("C C7 F", ["C", "F"], collapse=False) == []
+    assert spans("C C7 F", seq, collapse=False) == [(0, 3)]
+
+
+def test_repeats_next_to_optional_items():
+    assert spans("C C7? F", ["C", "C7", "F"]) == [(0, 3)]
+    assert spans("C7? C F", ["C", "F"]) == [(0, 2)]
+    assert spans("C* C F", ["C", "F"]) == [(0, 2)]
+    # these never were repeats of one chord
+    assert spans("C . F", ["C", "F"]) == []
+    assert spans("C|G C|G F", ["C", "G", "F"]) == [(0, 3)]
+    assert spans("C G C F", ["C", "G", "C", "F"]) == [(0, 4)]
