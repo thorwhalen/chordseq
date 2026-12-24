@@ -27,7 +27,7 @@ from collections.abc import Iterable
 
 from chordsym import Dialect, Key, estimate_key
 
-from chordseq.roman import roman_from_parts
+from chordseq.roman import DEFAULT_MINOR_REFERENCE, roman_from_parts
 from chordseq.tokens import (
     DEFAULT_LEVEL,
     SEVENTHS,
@@ -69,7 +69,7 @@ def ngrams(
     key: Key | None = None,
     per_sequence: bool = False,
     dialect: str | Dialect = "default",
-    minor_reference: str = "parallel",
+    minor_reference: str = DEFAULT_MINOR_REFERENCE,
 ) -> Counter | list[Counter]:
     """Counts of n-grams (tuples of chord names) pooled over ``sequences``.
 
