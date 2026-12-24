@@ -63,7 +63,9 @@ ngrams(sequences, relative_to=None, per_sequence=True)
 to_roman_sequence(["G", "D", "Em", "C"])  # ['I', 'V', 'vi', 'IV']
 ```
 
-Roman numerals use one chromatic scheme from the tonic, major or minor key alike (`bIII`, `bVI`, `bVII` in a minor key), so `to_roman` and the query read each other.
+`to_roman` and `to_roman_sequence` show a minor key the classical way, on its own scale: `Am F C G` in A minor is `i VI III VII`. Queries, `parse_roman` and the n-gram keys use one chromatic scheme from the tonic, major or minor key alike, so the same chords are `i bVI bIII bVII` there. `minor_reference="parallel"` makes `to_roman` write what a query reads, `minor_reference="relative"` gives n-gram keys the classical names. In a major key the two are the same.
+
+Changed in 0.0.6: before it, `to_roman` and `to_roman_sequence` showed `i bVI bIII bVII` by default; pass `minor_reference="parallel"` to keep that.
 
 ## Seams
 
@@ -72,6 +74,7 @@ Roman numerals use one chromatic scheme from the tonic, major or minor key alike
 | Chord spelling of the input | `dialect=` | `"default"` (chart spellings) | `chordsym.DIALECTS` (`chordonomicon`, `harte`), `chordsym.register_dialect` |
 | Detail of comparison | `level=` | `"triads"` | `"root"`, `"tetrads"` (mir_eval names) |
 | Key for Roman numerals | `key=` | estimated by `chordsym.estimate_key` | any `chordsym.Key` |
+| Numerals of a minor key | `minor_reference=` | `"relative"` to show, `"parallel"` to parse and count | the other of the two |
 
 **NOT seams (v1):** the scan engine (one regex pass per transposition over a string of one-character tokens; the packed-byte numpy scan of the phase-1 prototypes, in `misc/docs/research/prototypes/`, is the replacement when a corpus-sized consumer needs it, and then it lands behind the same `search` signature); an index; ranking and popularity; a browser or Web Worker build; a CLI; audio, pages and songs (callers map spans through payloads); chord symbols beyond what `chordsym` parses.
 

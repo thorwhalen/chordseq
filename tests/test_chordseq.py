@@ -105,7 +105,7 @@ def test_to_roman_sequence():
 def test_minor_reference_relative_reads_a_minor_key_on_its_own_scale():
     am = Key(9, minor=True)
     chords = ["Am", "Dm", "Em", "F", "C", "G", "E", "Bdim"]
-    assert to_roman_sequence(chords, key=am) == [
+    assert to_roman_sequence(chords, key=am, minor_reference="parallel") == [
         "i",
         "iv",
         "v",
@@ -125,7 +125,7 @@ def test_minor_reference_relative_reads_a_minor_key_on_its_own_scale():
         "V",
         "ii°",
     ]
-    # a major key is unaffected, and so is the default
+    # a major key is unaffected
     assert to_roman_sequence(
         ["C", "Ab", "Bb"], key=Key(0), minor_reference="relative"
     ) == ["I", "bVI", "bVII"]
@@ -213,3 +213,26 @@ def test_repeats_next_to_optional_items():
     assert spans("C . F", ["C", "F"]) == []
     assert spans("C|G C|G F", ["C", "G", "F"]) == [(0, 3)]
     assert spans("C G C F", ["C", "G", "C", "F"]) == [(0, 4)]
+
+
+def test_a_minor_key_is_shown_the_classical_way_by_default():
+    from chordseq import to_roman
+
+    am = Key(9, minor=True)
+    chords = ["Am", "F", "C", "G"]
+    assert to_roman_sequence(chords, key=am) == ["i", "VI", "III", "VII"]
+    assert [to_roman(c, am) for c in chords] == ["i", "VI", "III", "VII"]
+    assert to_roman_sequence(chords, key=Key(0)) == ["vi", "IV", "I", "V"]
+
+
+def test_parsing_queries_and_ngram_keys_read_the_major_scale_by_default():
+    from chordseq import parse_roman, to_roman
+
+    am = Key(9, minor=True)
+    chords = ["Am", "F", "C", "G"]
+    assert parse_roman("VI", minor=True) == parse_roman("VI") == (9, 0, 0)
+    assert ngrams([chords], 4, key=am) == {("i", "bVI", "bIII", "bVII"): 1}
+    parallel = " ".join(to_roman(c, am, minor_reference="parallel") for c in chords)
+    assert parallel == "i bVI bIII bVII"
+    assert spans(parallel, chords) == [(0, 4)]
+    assert spans("i VI III VII", chords) == []
