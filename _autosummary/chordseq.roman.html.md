@@ -3,14 +3,19 @@
 Roman numerals: chords relative to a key, both ways.
 
 Degrees are semitones above the key’s tonic. Two ways to name them in a minor key, chosen by
-`minor_reference` (`to_roman` and `parse_roman` round-trip under either):
+`minor_reference`:
 
-- `"parallel"` (the default, the pop/jazz convention): one chromatic scheme read on the MAJOR
-  scale in every key, so a minor key reads `i bIII iv bVI bVII`:
-  `I bII II bIII III IV #IV V bVI VI bVII VII`.
-- `"relative"`: a minor key is read on its own natural-minor scale, so it reads
-  `i III iv VI VII` (the classical convention; what a learner who thinks “relative major”
-  expects): `I bII II III #III IV #IV V VI #VI VII #VII`. A major key is unaffected.
+- `"relative"` (what `to_roman` and `to_roman_sequence` show by default, the classical
+  convention): a minor key is read on its own natural-minor scale, so it reads
+  `i III iv VI VII`: `I bII II III #III IV #IV V VI #VI VII #VII`. A major key is unaffected.
+  A chord on the raised leading tone is written with its sign (`#vii°`).
+- `"parallel"` (how `parse_roman`, queries and n-gram keys read by default, the pop/jazz
+  convention): one chromatic scheme read on the MAJOR scale in every key, so a minor key reads
+  `i bIII iv bVI bVII`: `I bII II bIII III IV #IV V bVI VI bVII VII`.
+
+`to_roman` and `parse_roman` round-trip when both are given the same `minor_reference`
+(and `parse_roman` the key’s `minor`). To search for numerals taken from a minor key, ask
+for `minor_reference="parallel"`.
 
 Upper case is major, lower case minor,
 `°` diminished, `ø` half-diminished (`ø7`), `+` augmented, `sus` suspended or
@@ -27,17 +32,19 @@ the chords they name; `sus2`/`sus4` read as `sus`.
 >>> parse_roman("V7"), parse_roman("bVII"), parse_roman("Am")
 ((7, 0, 1), (10, 0, 0), None)
 >>> [to_roman(c, Key(9, minor=True)) for c in ("Am", "F", "C", "G")]
-['i', 'bVI', 'bIII', 'bVII']
->>> [to_roman(c, Key(9, minor=True), minor_reference="relative") for c in ("Am", "F", "C", "G")]
 ['i', 'VI', 'III', 'VII']
+>>> [to_roman(c, Key(9, minor=True), minor_reference="parallel") for c in ("Am", "F", "C", "G")]
+['i', 'bVI', 'bIII', 'bVII']
 >>> parse_roman("VI", minor=True, minor_reference="relative")
 (8, 0, 0)
 ```
 
 ### Module Attributes
 
-| [`NUMERALS_RELATIVE`](#chordseq.roman.NUMERALS_RELATIVE)   | Names of the twelve degrees in a minor key read on its natural-minor scale (`minor_reference="relative"`).   |
-|----------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| [`DEFAULT_MINOR_REFERENCE`](#chordseq.roman.DEFAULT_MINOR_REFERENCE)   | `parse_roman`, queries, n-gram keys.                                                                       |
+|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
+| [`DISPLAY_MINOR_REFERENCE`](#chordseq.roman.DISPLAY_MINOR_REFERENCE)   | `to_roman`, `to_roman_sequence`.                                                                           |
+| [`NUMERALS_RELATIVE`](#chordseq.roman.NUMERALS_RELATIVE)         | Names of the twelve degrees in a minor key read on its natural-minor scale (`minor_reference="relative"`). |
 
 ### Functions
 
@@ -48,6 +55,20 @@ the chords they name; `sus2`/`sus4` read as `sus`.
 | [`roman_from_parts`](#chordseq.roman.roman_from_parts)(parts, \*[, level, minor, ...])  | The Roman numeral for `(degree, triad, seventh)` (degree = semitones above the tonic).                                 |
 | [`to_roman`](#chordseq.roman.to_roman)(symbol, key, \*[, level, dialect, ...])  | The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.                                               |
 | [`to_roman_sequence`](#chordseq.roman.to_roman_sequence)(symbols, \*[, key, level, ...]) | Roman numerals of a chord sequence in `key` (estimated from the sequence when None).                                   |
+
+### chordseq.roman.DEFAULT_MINOR_REFERENCE *= 'parallel'*
+
+`parse_roman`, queries, n-gram keys.
+
+* **Type:**
+  How numerals are read
+
+### chordseq.roman.DISPLAY_MINOR_REFERENCE *= 'relative'*
+
+`to_roman`, `to_roman_sequence`.
+
+* **Type:**
+  How numerals are shown
 
 ### chordseq.roman.NUMERALS_RELATIVE *= ('I', 'bII', 'II', 'III', '#III', 'IV', '#IV', 'V', 'VI', '#VI', 'VII', '#VII')*
 
@@ -88,7 +109,7 @@ The Roman numeral for `(degree, triad, seventh)` (degree = semitones above the t
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### chordseq.roman.to_roman(symbol, key, `*`, level='triads', dialect='default', minor_reference='parallel')
+### chordseq.roman.to_roman(symbol, key, `*`, level='triads', dialect='default', minor_reference='relative')
 
 The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
 
@@ -97,7 +118,7 @@ The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### chordseq.roman.to_roman_sequence(symbols, `*`, key=None, level='triads', dialect='default', minor_reference='parallel')
+### chordseq.roman.to_roman_sequence(symbols, `*`, key=None, level='triads', dialect='default', minor_reference='relative')
 
 Roman numerals of a chord sequence in `key` (estimated from the sequence when None).
 

@@ -10,7 +10,7 @@
 - [chordseq.query](_autosummary/chordseq.query.html.md): The query notation: regex-shaped, over plain chord symbols or Roman numerals.
 - [chordseq.roman](_autosummary/chordseq.roman.html.md): Roman numerals: chords relative to a key, both ways.
 - [chordseq.tokens](_autosummary/chordseq.tokens.html.md): Chord symbols to comparable tokens, at one of three levels of detail.
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 20:15 UTC from commit 55873dc on branch main, for chordse...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-24 01:05 UTC from commit 2789011 on branch main, for chordse...
 
 ## Optional
 

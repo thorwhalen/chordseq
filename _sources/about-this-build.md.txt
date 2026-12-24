@@ -5,19 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-23 20:15 UTC** from commit <a href="https://github.com/thorwhalen/chordseq/commit/55873dc10e28e7dcc58d337690aab32875a81e4d"><code>55873dc</code></a> on branch <code>main</code>, for **chordseq 0.0.4** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 01:05 UTC** from commit <a href="https://github.com/thorwhalen/chordseq/commit/27890116126454934622c15a730d2396a94b9794"><code>2789011</code></a> on branch <code>main</code>, for **chordseq 0.0.5** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
 
-- The documented version (0.0.4) is behind the latest release on PyPI (0.0.5): `pip install chordseq` gives newer code than these docs describe.
+- The documented version (0.0.5) is behind the latest release on PyPI (0.0.6): `pip install chordseq` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/chordseq/commit/55873dc10e28e7dcc58d337690aab32875a81e4d"><code>55873dc10e28e7dcc58d337690aab32875a81e4d</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/chordseq/commit/27890116126454934622c15a730d2396a94b9794"><code>27890116126454934622c15a730d2396a94b9794</code></a> |
 | Branch | <code>main</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,9 +28,9 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>thorwhalen/chordseq</code> |
-| Run | <a href="https://github.com/thorwhalen/chordseq/actions/runs/51428152713">51428152713</a> |
+| Run | <a href="https://github.com/thorwhalen/chordseq/actions/runs/51478896458">51478896458</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>55873dc10e28e7dcc58d337690aab32875a81e4d</code> (in the history of the built commit) |
+| Event commit | <code>27890116126454934622c15a730d2396a94b9794</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -55,13 +55,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/chordseq/0.0.5/">0.0.5</a>, newer than the documented version (0.0.4).
+Latest release: <a href="https://pypi.org/project/chordseq/0.0.6/">0.0.6</a>, newer than the documented version (0.0.5).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/chordseq && cd chordseq
-git checkout 55873dc10e28e7dcc58d337690aab32875a81e4d
+git checkout 27890116126454934622c15a730d2396a94b9794
 pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

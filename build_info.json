@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-23T20:15:49Z",
+  "built_at": "2026-12-24T01:05:39Z",
   "package": {
     "name": "chordseq",
-    "version": "0.0.4",
+    "version": "0.0.5",
     "display_name": "chordseq",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "55873dc10e28e7dcc58d337690aab32875a81e4d",
-    "short_commit": "55873dc",
+    "commit": "27890116126454934622c15a730d2396a94b9794",
+    "short_commit": "2789011",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/chordseq",
-    "commit_url": "https://github.com/thorwhalen/chordseq/commit/55873dc10e28e7dcc58d337690aab32875a81e4d",
+    "commit_url": "https://github.com/thorwhalen/chordseq/commit/27890116126454934622c15a730d2396a94b9794",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/chordseq",
-    "sha": "55873dc10e28e7dcc58d337690aab32875a81e4d",
+    "sha": "27890116126454934622c15a730d2396a94b9794",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "51428152713",
-    "run_url": "https://github.com/thorwhalen/chordseq/actions/runs/51428152713",
+    "run_id": "51478896458",
+    "run_url": "https://github.com/thorwhalen/chordseq/actions/runs/51478896458",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -56,20 +56,20 @@
   },
   "site": {
     "modules_documented": 4,
-    "objects_documented": 31
+    "objects_documented": 33
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.5",
+    "latest": "0.0.6",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/chordseq && cd chordseq\ngit checkout 55873dc10e28e7dcc58d337690aab32875a81e4d\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/chordseq && cd chordseq\ngit checkout 27890116126454934622c15a730d2396a94b9794\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.0.4) is behind the latest release on PyPI (0.0.5): `pip install chordseq` gives newer code than these docs describe."
+      "The documented version (0.0.5) is behind the latest release on PyPI (0.0.6): `pip install chordseq` gives newer code than these docs describe."
     ]
   }
 }

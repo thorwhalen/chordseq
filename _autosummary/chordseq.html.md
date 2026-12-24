@@ -104,7 +104,7 @@ default spelling.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Match`](#chordseq.Match)]
 
-### chordseq.to_roman(symbol, key, `*`, level='triads', dialect='default', minor_reference='parallel')
+### chordseq.to_roman(symbol, key, `*`, level='triads', dialect='default', minor_reference='relative')
 
 The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
 
@@ -113,7 +113,7 @@ The Roman numeral of `symbol` in `key`; None if `symbol` is not a chord.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### chordseq.to_roman_sequence(symbols, `*`, key=None, level='triads', dialect='default', minor_reference='parallel')
+### chordseq.to_roman_sequence(symbols, `*`, key=None, level='triads', dialect='default', minor_reference='relative')
 
 Roman numerals of a chord sequence in `key` (estimated from the sequence when None).
 

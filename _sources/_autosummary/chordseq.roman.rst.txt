@@ -8,6 +8,8 @@ chordseq.roman
 
    .. autosummary::
    
+      DEFAULT_MINOR_REFERENCE
+      DISPLAY_MINOR_REFERENCE
       NUMERALS_RELATIVE
    
    .. rubric:: Functions
