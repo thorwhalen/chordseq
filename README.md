@@ -63,7 +63,7 @@ ngrams(sequences, relative_to=None, per_sequence=True)
 to_roman_sequence(["G", "D", "Em", "C"])  # ['I', 'V', 'vi', 'IV']
 ```
 
-`to_roman` and `to_roman_sequence` show a minor key the classical way, on its own scale: `Am F C G` in A minor is `i VI III VII`. Queries, `parse_roman` and the n-gram keys use one chromatic scheme from the tonic, major or minor key alike, so the same chords are `i bVI bIII bVII` there. `minor_reference="parallel"` makes `to_roman` write what a query reads, `minor_reference="relative"` gives n-gram keys the classical names. In a major key the two are the same.
+`to_roman` and `to_roman_sequence` show a minor key the classical way, on its own scale: `Am F C G` in A minor is `i VI III VII`. Queries, `parse_roman` and the n-gram keys use one chromatic scheme from the tonic, major or minor key alike, so the same chords are `i bVI bIII bVII` there. `minor_reference="parallel"` makes `to_roman` write what a query reads, `minor_reference="relative"` gives n-gram keys the classical names (with `relative_to="key"`). In a major key the two are the same.
 
 Changed in 0.0.6: before it, `to_roman` and `to_roman_sequence` showed `i bVI bIII bVII` by default; pass `minor_reference="parallel"` to keep that.
 

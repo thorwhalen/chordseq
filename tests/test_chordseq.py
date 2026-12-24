@@ -227,7 +227,9 @@ def test_a_minor_key_is_shown_the_classical_way_by_default():
 
 def test_parsing_queries_and_ngram_keys_read_the_major_scale_by_default():
     from chordseq import parse_roman, to_roman
+    from chordseq.roman import roman_from_parts
 
+    assert roman_from_parts((8, 0, 0), minor=True) == "bVI"
     am = Key(9, minor=True)
     chords = ["Am", "F", "C", "G"]
     assert parse_roman("VI", minor=True) == parse_roman("VI") == (9, 0, 0)

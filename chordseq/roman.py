@@ -6,6 +6,7 @@ Degrees are semitones above the key's tonic. Two ways to name them in a minor ke
 - ``"relative"`` (what ``to_roman`` and ``to_roman_sequence`` show by default, the classical
   convention): a minor key is read on its own natural-minor scale, so it reads
   ``i III iv VI VII``: ``I bII II III #III IV #IV V VI #VI VII #VII``. A major key is unaffected.
+  A chord on the raised leading tone is written with its sign (``#vii°``).
 - ``"parallel"`` (how ``parse_roman``, queries and n-gram keys read by default, the pop/jazz
   convention): one chromatic scheme read on the MAJOR scale in every key, so a minor key reads
   ``i bIII iv bVI bVII``: ``I bII II bIII III IV #IV V bVI VI bVII VII``.
